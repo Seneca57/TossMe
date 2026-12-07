@@ -9,6 +9,8 @@ My son and I often want to quickly pass a URL, screenshot or small file between 
 
 It's named TossMe for ease of use in conversation: "toss me that URL", "I'll toss you the screenshot"...
 
+One page manual at bottom has a screenshot and callouts to make you an expert in 2 minutes.  Enjoy!
+
 ---
 
 ## What TossMe Does
