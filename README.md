@@ -1,6 +1,11 @@
 # TossMe
 
+<img width="1482" height="824" alt="image" src="https://github.com/user-attachments/assets/84754e0e-80e4-45e3-aa08-abc911705733" />
+
+
 **Lightweight local LAN quick-send utility for Windows PCs** — share messages, pasted screenshots (`Ctrl+V`), links, and files up to 500 MB across your home network with zero client installation on other PCs, iPhones, or Android devices.
+
+My son and I often want to quickly pass a URL, screenshot or small file between us when at home.  Google Messages for Web constantly drops my phone in Chrome, so I chose to create a lightweight browser based chat app so that we can keep a tab open to do this any time.  It's strictly home LAN for no security concerns (fork if you want to add that) and includes a URL and pop out QR code to quickly connect in from other computer browsers including a phone or tablet on your LAN.  On a phone, it hides some of the settings behind a gear icon to save screens space.  Dark and Sepia tone modes, optional notifications/sound, chose a name and color and chat away, nothing grandiose, just dirt simple, intuitive and quick communication in the household!
 
 ---
 
