@@ -7,6 +7,8 @@
 
 My son and I often want to quickly pass a URL, screenshot or small file between us when at home.  Google Messages for Web constantly drops my phone in Chrome, so I chose to create a lightweight browser based chat app so that we can keep a tab open to do this any time.  It's strictly home LAN for no security concerns (fork if you want to add that) and includes a pop out URL and QR code to quickly connect in from other computer browsers including a phone or tablet on your LAN.  On a phone, it hides some of the settings behind a gear icon to preserve screen space for the chat.  Light, dark and Sepia tone modes, optional notifications/sound, choose a name and color and chat away, nothing grandiose, just simple, intuitive and quick communication in the household!
 
+It's named TossMe for ease of use in conversation: "toss me that URL", "I'll toss you the screenshot"...
+
 ---
 
 ## What TossMe Does
