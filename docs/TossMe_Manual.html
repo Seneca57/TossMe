@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TossMe — 1-Page Quick-Start Manual</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.30in 0.34in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #141a29;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 7.82in;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #06b6d4 100%);
+      color: #ffffff;
+    }
+
+    .masthead-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .masthead p {
+      margin: 2px 0 0;
+      font-size: 10px;
+      opacity: 0.95;
+    }
+
+    .masthead-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 9.6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 3-Step Quick Setup Strip */
+    .setup-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .setup-step {
+      background: #f5f7fc;
+      border: 1px solid #dfe5f2;
+      border-radius: 9px;
+      padding: 6px 9px;
+    }
+
+    .setup-step-title {
+      font-size: 10.2px;
+      font-weight: 800;
+      color: #4338ca;
+      margin-bottom: 2px;
+    }
+
+    .setup-step p {
+      margin: 0;
+      font-size: 9px;
+      line-height: 1.34;
+      color: #334155;
+    }
+
+    code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 8.5px;
+      background: #e9eef8;
+      padding: 0 3px;
+      border-radius: 3px;
+      color: #1e293b;
+    }
+
+    /* Two-Column Visual Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .panel-label {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+
+    .shot-frame {
+      position: relative;
+      border-radius: 10px;
+      border: 1.5px solid #cfd8ea;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Callout Pins & Target Rings */
+    .callout-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.8px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      z-index: 5;
+    }
+
+    .callout-pin.indigo {
+      background: #4338ca;
+    }
+
+    .callout-ring {
+      position: absolute;
+      border: 1.8px solid rgba(225, 29, 72, 0.78);
+      background: rgba(225, 29, 72, 0.04);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .callout-ring.indigo {
+      border-color: rgba(67, 56, 202, 0.78);
+      background: rgba(67, 56, 202, 0.04);
+    }
+
+    /* Feature Mini-Card */
+    .mini-card {
+      background: #f8fafd;
+      border: 1px solid #dfe5f2;
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .mini-card ul {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8.8px;
+      line-height: 1.38;
+      color: #334155;
+    }
+
+    .mini-card li {
+      margin-bottom: 1.5px;
+    }
+
+    /* Callout Legend Grid */
+    .legend-section {
+      background: #fafbfe;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 8.9px;
+      line-height: 1.32;
+      color: #334155;
+    }
+
+    .legend-num {
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .legend-num.indigo {
+      background: #4338ca;
+    }
+
+    .legend-item strong {
+      color: #0f172a;
+    }
+
+    /* Bottom Footer Tips */
+    .footer-bar {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+    }
+
+    .tip-box {
+      background: #f5f7fc;
+      border: 1px solid #dfe5f2;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 8.8px;
+      line-height: 1.34;
+      color: #334155;
+    }
+
+    .tip-box strong {
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <div class="logo-badge">
+          <svg viewBox="0 0 64 64" width="32" height="32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="bgMan" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f46e5"/><stop offset="55%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+              <linearGradient id="bagMan" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff4d6d"/><stop offset="55%" stop-color="#ff8533"/><stop offset="100%" stop-color="#ffd166"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgMan)"/>
+            <path d="M5 55 Q15 44 27 37" stroke="#ffffff" stroke-width="4.5"/>
+            <path d="M5 40 Q13 33 22 28" stroke="#bae6fd" stroke-width="3.6"/>
+            <path d="M18 57 Q27 49 37 42" stroke="#fef08a" stroke-width="3.6"/>
+            <path d="M28 10 Q43 6 55 11 Q60 25 54 38 Q39 42 26 36 Q22 22 28 10 Z" fill="url(#bagMan)" stroke="#ffffff" stroke-width="3"/>
+            <path d="M31 14 Q42 11 51 15 Q54 25 50 34 Q39 37 30 33 Q27 23 31 14 Z" stroke="#fff7ed" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.95"/>
+          </svg>
+        </div>
+        <div>
+          <h1>TossMe — Quick-Start Manual</h1>
+          <p>Zero-install local-network messaging, instant screenshot paste, and 500 MB file drop for Windows, iOS, and Android</p>
+        </div>
+      </div>
+      <div class="masthead-pill">Default Port: TCP 8765 · Pin Tab</div>
+    </header>
+
+    <!-- 3-Step Host & Client Setup -->
+    <section class="setup-strip">
+      <div class="setup-step">
+        <div class="setup-step-title">Step 1 · Install on Main PC</div>
+        <p>Run <code>TossMe-1.0.0-win64.msi</code> and open <strong>TossMe</strong> from the Start Menu or Desktop. It starts silently and opens <code>http://localhost:8765</code>.</p>
+      </div>
+      <div class="setup-step">
+        <div class="setup-step-title">Step 2 · Autostart &amp; Firewall</div>
+        <p>Run <code>setup_windows_autostart.bat</code> as Admin once to add the Private-network TCP <code>8765</code> firewall rule and silent Windows startup task.</p>
+      </div>
+      <div class="setup-step">
+        <div class="setup-step-title">Step 3 · Join from Any Device</div>
+        <p>Click <strong>Connect Devices</strong>, scan the QR code (<code>9</code>) on iOS/Android, or visit the LAN URL (<code>8</code>) on other PCs — pin the tab for alerts.</p>
+      </div>
+    </section>
+
+    <!-- 2-Column Annotated Visual Layout -->
+    <section class="hero-grid">
+      <div>
+        <div class="panel-label">Main Pinned-Tab Interface (Desktop)</div>
+        <div class="shot-frame">
+          <img src="assets/ui-main.png" alt="TossMe main interface with callouts" />
+
+          <!-- 1: Live Status & Online Count -->
+          <div class="callout-ring" style="left: 5.5%; top: 0.9%; width: 11.8%; height: 5.4%;"></div>
+          <div class="callout-pin" style="left: 18.0%; top: 3.6%;">1</div>
+
+          <!-- 2: 3-Way Theme Toggle -->
+          <div class="callout-ring" style="left: 36.2%; top: 1.0%; width: 23.2%; height: 4.5%;"></div>
+          <div class="callout-pin" style="left: 47.8%; top: 7.5%;">2</div>
+
+          <!-- 3: Alerts, Profile, Connect, Clear -->
+          <div class="callout-ring" style="left: 60.2%; top: 0.9%; width: 38.8%; height: 4.7%;"></div>
+          <div class="callout-pin" style="left: 65.8%; top: 7.5%;">3</div>
+
+          <!-- 4: Smart URL Link Card -->
+          <div class="callout-ring" style="left: 6.1%; top: 20.5%; width: 90.0%; height: 6.3%;"></div>
+          <div class="callout-pin" style="left: 95.8%; top: 21.0%;">4</div>
+
+          <!-- 5: Screenshot Preview & Lightbox -->
+          <div class="callout-ring" style="left: 6.2%; top: 34.0%; width: 46.4%; height: 27.4%;"></div>
+          <div class="callout-pin" style="left: 53.2%; top: 47.0%;">5</div>
+
+          <!-- 6: Drag & Drop File Card -->
+          <div class="callout-ring" style="left: 6.2%; top: 69.2%; width: 52.0%; height: 7.6%;"></div>
+          <div class="callout-pin" style="left: 58.8%; top: 73.0%;">6</div>
+
+          <!-- 7: Paperclip & Composer Bar -->
+          <div class="callout-ring" style="left: 1.0%; top: 93.3%; width: 98.0%; height: 6.0%;"></div>
+          <div class="callout-pin" style="left: 5.0%; top: 91.2%;">7</div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div>
+          <div class="panel-label">Connect Other Devices Panel</div>
+          <div class="shot-frame">
+            <img src="assets/ui-connect.png" alt="Connect Other Devices LAN IP and QR code panel" />
+            <!-- 8: LAN URL + Copy URL -->
+            <div class="callout-ring indigo" style="left: 1.6%; top: 43%; width: 74.6%; height: 32%;"></div>
+            <div class="callout-pin indigo" style="left: 63.8%; top: 43%;">8</div>
+            <!-- 9: Scannable QR Code -->
+            <div class="callout-ring indigo" style="left: 80.5%; top: 5%; width: 15.8%; height: 76%;"></div>
+            <div class="callout-pin indigo" style="left: 78.6%; top: 42%;">9</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-label">Android &amp; 720px Phone Single-Row Header</div>
+          <div class="shot-frame">
+            <img src="assets/ui-mobile-header.png" alt="TossMe compact Android single-row header" />
+            <!-- 10: Settings Gear + Clear Trashcan -->
+            <div class="callout-ring indigo" style="left: 87.2%; top: 7%; width: 11.6%; height: 48%;"></div>
+            <div class="callout-pin indigo" style="left: 84.5%; top: 31%;">10</div>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <h3>Pinned-Tab Alerts &amp; 3 Built-In Themes</h3>
+          <ul>
+            <li><strong>Tab Alerting:</strong> Flashes high-contrast badge + <code>● NEW MESSAGE — TossMe</code> when unfocused; clears instantly on focus.</li>
+            <li><strong>Themes:</strong> <em>Daylight Colorful</em> (color-coded sender cards), <em>Dark</em> (<code>#12151c</code>), and <em>Warm Sepia Night</em> (<code>#1e1914</code> / <code>#e8dcc8</code>).</li>
+            <li><strong>Identity &amp; Scrollback:</strong> Device Name &amp; color saved in <code>localStorage</code>; floating <strong>Jump to Latest</strong> appears when scrolled up.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbered Callout Legend -->
+    <section class="legend-section">
+      <div class="panel-label" style="margin-bottom: 5px;">UI Callout Reference</div>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <span class="legend-num">1</span>
+          <div><strong>Live Status &amp; Online Count:</strong> WebSocket health &amp; connected device count.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">6</span>
+          <div><strong>500 MB File Drops:</strong> Drag from Explorer onto window with live progress &amp; Download.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">2</span>
+          <div><strong>Theme Switcher:</strong> Toggle <em>Colorful</em>, <em>Dark</em>, or <em>Sepia</em> per device anytime.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">7</span>
+          <div><strong>Composer &amp; File Picker:</strong> Paperclip picks files; <code>Enter</code> sends, <code>Shift+Enter</code> newlines.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">3</span>
+          <div><strong>Header Controls:</strong> Desktop notify, chime mute, Profile pill, Connect Devices, and Clear.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num indigo">8</span>
+          <div><strong>Active LAN Address:</strong> Auto-detected host IPv4 URL (e.g. <code>http://192.168.1.100:8765</code>).</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">4</span>
+          <div><strong>Smart URL Link Cards:</strong> Auto-links URLs in a new tab with <strong>Copy Link</strong> &amp; <strong>Open ↗</strong>.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num indigo">9</span>
+          <div><strong>Instant QR Connect:</strong> Scan with iPhone or Android camera to open TossMe instantly.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">5</span>
+          <div><strong>Screenshot Paste (<code>Ctrl+V</code>):</strong> Paste clipboard images anywhere; click for full-res lightbox.</div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num indigo">10</span>
+          <div><strong>Phone Gear Menu:</strong> Auto-detects Android / <code>&le;760px</code> phones to keep one clean top row; gear pops out themes, notify, profile &amp; QR.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Tips -->
+    <footer class="footer-bar">
+      <div class="tip-box">
+        <strong>Keyboard &amp; Sharing Tips:</strong> <code>Ctrl+V</code> anywhere pastes screenshots · <code>Enter</code> sends · <code>Shift+Enter</code> adds a line · Every message card has a one-click <strong>Copy</strong> button · Works side-by-side on desktop and portrait on phones.
+      </div>
+      <div class="tip-box">
+        <strong>Ephemeral Boot Session:</strong> Messages, screenshots, and files stay in local <code>session_data/</code> and wipe automatically on host reboot/restart, or anytime via the <strong>Clear</strong> trashcan.
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

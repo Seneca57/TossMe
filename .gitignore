@@ -1,0 +1,19 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.msi-venv/
+.pytest_cache/
+
+# Packaging build cache (keep final .msi in dist/)
+build/
+dist/*
+!dist/*.msi
+
+# Runtime session & logs
+session_data/
+logs/
+*.log
+.env

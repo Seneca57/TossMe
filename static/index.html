@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="colorful">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TossMe</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='55%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='bag' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff4d6d'/%3E%3Cstop offset='55%25' stop-color='%23ff8533'/%3E%3Cstop offset='100%25' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M5 55 Q15 44 27 37' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M5 40 Q13 33 22 28' fill='none' stroke='%23bae6fd' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M18 57 Q27 49 37 42' fill='none' stroke='%23fef08a' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M28 10 Q43 6 55 11 Q60 25 54 38 Q39 42 26 36 Q22 22 28 10 Z' fill='url(%23bag)' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M31 14 Q42 11 51 15 Q54 25 50 34 Q39 37 30 33 Q27 23 31 14 Z' fill='none' stroke='%23fff7ed' stroke-width='1.8' stroke-dasharray='4 3' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      function syncCompactHeader() {
+        var isAndroid = /Android/i.test(navigator.userAgent);
+        var isNarrow = window.innerWidth <= 760;
+        var root = document.documentElement;
+        root.classList.toggle("is-android", isAndroid);
+        root.classList.toggle("compact-header", isAndroid || isNarrow);
+      }
+      syncCompactHeader();
+      window.addEventListener("resize", syncCompactHeader, { passive: true });
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="bagGradLogo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff4d6d"/>
+                <stop offset="52%" stop-color="#ff8533"/>
+                <stop offset="100%" stop-color="#ffd166"/>
+              </linearGradient>
+            </defs>
+            <path d="M1.8 20.8 Q5.6 16.6 10.4 13.8" stroke="#ffffff" stroke-width="1.8"/>
+            <path d="M1.6 15.2 Q4.6 12.6 8.2 10.6" stroke="#bae6fd" stroke-width="1.45"/>
+            <path d="M6.8 21.6 Q10.2 18.6 14.0 16.0" stroke="#fef08a" stroke-width="1.45"/>
+            <path d="M10.4 3.4 Q16.2 1.8 21.0 3.8 Q23.0 9.2 20.6 14.4 Q14.8 16.0 9.6 13.6 Q7.8 8.4 10.4 3.4 Z" fill="url(#bagGradLogo)" stroke="#ffffff" stroke-width="1.3"/>
+            <path d="M11.6 4.9 Q16.0 3.7 19.6 5.2 Q21.0 9.2 19.2 13.0 Q14.8 14.2 11.0 12.4 Q9.6 8.6 11.6 4.9 Z" stroke="#fff7ed" stroke-width="0.85" stroke-dasharray="1.8 1.3" opacity="0.95"/>
+            <path d="M12.2 6.8 Q15.4 8.6 17.8 11.2" stroke="#ffffff" stroke-width="1.1" opacity="0.65"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">TossMe</h1>
+          <div class="status-row">
+            <span id="ws-status-dot" class="ws-dot connecting" title="Connection status"></span>
+            <span id="ws-status-label" class="ws-label">Connecting…</span>
+            <span class="status-sep">·</span>
+            <span id="online-count-badge" class="online-badge" title="Connected devices">1 online</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Settings Group (inline on desktop, popped out via gear on Android / <= 760px) -->
+        <div id="collapsible-settings" class="collapsible-settings">
+          <!-- 3-Way Theme Switcher -->
+          <div class="theme-switcher" role="group" aria-label="Color theme">
+            <button type="button" class="theme-btn" data-theme-choice="colorful" title="Daylight Colorful">
+              <span class="theme-icon" aria-hidden="true">☀️</span>
+              <span class="theme-label">Colorful</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="dark" title="Dark Mode">
+              <span class="theme-icon" aria-hidden="true">🌙</span>
+              <span class="theme-label">Dark</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="sepia" title="Warm Sepia (Night)">
+              <span class="theme-icon" aria-hidden="true">🕯️</span>
+              <span class="theme-label">Sepia</span>
+            </button>
+          </div>
+
+          <!-- Subtle Notification & Sound Toggles -->
+          <div class="icon-toggle-group">
+            <button type="button" id="notify-toggle-btn" class="icon-btn" title="Toggle desktop notifications" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </button>
+            <button type="button" id="sound-toggle-btn" class="icon-btn" title="Toggle gentle chime sound" aria-pressed="true">
+              <svg id="sound-on-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg id="sound-off-icon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Profile Pill -->
+          <button type="button" id="profile-btn" class="profile-pill" title="Edit your display name & accent color">
+            <span id="profile-color-dot" class="profile-dot"></span>
+            <span id="profile-name-label" class="profile-name">Guest</span>
+          </button>
+
+          <!-- Connect Other Devices -->
+          <button type="button" id="connect-devices-btn" class="action-btn secondary" title="Connect Other Devices (LAN IP & QR Code)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
+            </svg>
+            <span class="btn-text">Connect Devices</span>
+          </button>
+        </div>
+
+        <!-- Settings Gear (shown on Android / <= 760px to pop settings out/in) -->
+        <button type="button" id="settings-gear-btn" class="icon-btn settings-gear-btn" title="Settings & Devices" aria-expanded="false" aria-controls="collapsible-settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <!-- Clear Session (always stays on top line next to gear) -->
+        <button type="button" id="clear-session-btn" class="action-btn danger-ghost" title="Clear current session messages and files">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
+          </svg>
+          <span class="btn-text">Clear</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Connect Other Devices Drawer/Modal -->
+    <section id="connect-panel" class="connect-drawer hidden" aria-label="Connect Other Devices">
+      <div class="connect-drawer-inner">
+        <div class="connect-info">
+          <div class="connect-header-row">
+            <h2>Connect Other Devices on Your Home Wi-Fi / LAN</h2>
+            <button type="button" id="close-connect-btn" class="close-chip" aria-label="Close">&times;</button>
+          </div>
+          <p class="connect-subtitle">
+            Open any address below in Chrome or Safari on another PC, iPhone, or Android device — no app installation required.
+          </p>
+          <div id="lan-address-list" class="lan-address-list"></div>
+          <div id="online-devices-strip" class="online-devices-strip"></div>
+        </div>
+        <div class="connect-qr-card">
+          <div class="qr-frame">
+            <img id="qr-image" alt="QR Code for TossMe" />
+          </div>
+          <span id="qr-caption" class="qr-caption">Scan with phone camera</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Chat Timeline -->
+    <main id="timeline-wrapper" class="timeline-wrapper">
+      <div id="sticky-session-bar" class="sticky-session-bar">
+        <span id="session-date-label">Current Boot Session</span>
+        <span class="sticky-hint">Paste screenshot (Ctrl+V) · Drop files up to 500 MB</span>
+      </div>
+
+      <div id="messages-container" class="messages-container" role="log" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <defs>
+                <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4f46e5"/>
+                  <stop offset="55%" stop-color="#7c3aed"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+                <linearGradient id="bagHero" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff4d6d"/>
+                  <stop offset="55%" stop-color="#ff8533"/>
+                  <stop offset="100%" stop-color="#ffd166"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#bgHero)"/>
+              <path d="M6 54 Q16 44 28 37" stroke="#ffffff" stroke-width="4.2"/>
+              <path d="M5 40 Q13 33 22 28" stroke="#bae6fd" stroke-width="3.4"/>
+              <path d="M18 56 Q27 49 37 42" stroke="#fef08a" stroke-width="3.4"/>
+              <path d="M28 10 Q43 6 55 11 Q60 25 54 38 Q39 42 26 36 Q22 22 28 10 Z" fill="url(#bagHero)" stroke="#ffffff" stroke-width="2.8"/>
+              <path d="M31 14 Q42 11 51 15 Q54 25 50 34 Q39 37 30 33 Q27 23 31 14 Z" stroke="#fff7ed" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.95"/>
+              <path d="M33 19 Q41 23 47 30" stroke="#ffffff" stroke-width="2.2" opacity="0.65"/>
+            </svg>
+          </div>
+          <h2>Ready to toss across your LAN</h2>
+          <p>
+            Send quick messages, paste screenshots with <kbd>Ctrl</kbd>+<kbd>V</kbd>, or drag &amp; drop files up to 500 MB across your PCs and phones.
+          </p>
+        </div>
+      </div>
+
+      <!-- Floating Jump to Latest Button -->
+      <button type="button" id="jump-latest-btn" class="jump-latest-btn hidden">
+        <span>Jump to Latest</span>
+        <span id="jump-unread-badge" class="jump-unread hidden">0</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </button>
+    </main>
+
+    <!-- Active Upload Progress Strip -->
+    <div id="upload-queue" class="upload-queue hidden" aria-live="polite"></div>
+
+    <!-- Bottom Composer -->
+    <footer class="composer-bar">
+      <input type="file" id="file-input" class="hidden" multiple />
+      <button type="button" id="attach-btn" class="attach-btn" title="Attach file (up to 500 MB)" aria-label="Attach file">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+        </svg>
+      </button>
+
+      <div class="composer-input-wrap">
+        <textarea
+          id="message-input"
+          rows="1"
+          placeholder="Type a message, paste a link, or press Ctrl+V to drop a screenshot…"
+          aria-label="Message input"
+        ></textarea>
+      </div>
+
+      <button type="button" id="send-btn" class="send-btn" title="Send message (Enter)" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Drag & Drop Overlay -->
+  <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+    <div class="drop-overlay-card">
+      <div class="drop-icon">📂</div>
+      <h2>Drop files to share across your LAN</h2>
+      <p>Images, installers, videos, archives — up to 500 MB per file</p>
+    </div>
+  </div>
+
+  <!-- First-Time Profile / Edit Profile Modal -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="profile-modal-title">Set Your Device Identity</h2>
+        <button type="button" id="close-profile-modal" class="close-chip hidden" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">
+        Pick a display name and personal accent color for this device so everyone knows who dropped what.
+      </p>
+      <form id="profile-form" class="profile-form">
+        <label class="field-label" for="display-name-input">Display Name</label>
+        <input
+          id="display-name-input"
+          type="text"
+          maxlength="40"
+          placeholder="e.g., Main PC, Living Room PC, Phone"
+          required
+        />
+
+        <span class="field-label">Personal Accent Color</span>
+        <div id="color-swatches" class="color-swatches"></div>
+
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn">Save &amp; Join Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Clear Session Confirmation Modal -->
+  <div id="clear-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+    <div class="modal-card compact">
+      <h2 id="clear-modal-title">Clear This Session?</h2>
+      <p class="modal-subtitle">
+        This will delete all messages, pasted screenshots, and uploaded files in <code>session_data/</code> across all connected devices.
+      </p>
+      <div class="modal-actions split">
+        <button type="button" id="cancel-clear-btn" class="secondary-btn">Cancel</button>
+        <button type="button" id="confirm-clear-btn" class="danger-btn">Clear Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-toolbar">
+      <div class="lightbox-meta">
+        <span id="lightbox-filename" class="lightbox-filename">screenshot.png</span>
+        <span id="lightbox-filesize" class="lightbox-filesize"></span>
+      </div>
+      <div class="lightbox-actions">
+        <a id="lightbox-download" class="primary-btn small" href="#" download>
+          Download
+        </a>
+        <button type="button" id="lightbox-close" class="close-chip light" aria-label="Close preview">&times;</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" alt="Full resolution preview" />
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
